@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portal Agrinho 2026 — Educação, Sustentabilidade e a Integração entre Campo e Cidade. Conteúdo educativo completo para estudantes, professores e famílias.">
+<meta name="keywords" content="Agrinho, 2026, educação, sustentabilidade, agricultura, meio ambiente, campo, cidade">
+<title>Portal Agrinho 2026 | Kauan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1B5E20;
+    --verde-medio: #2E7D32;
+    --verde-claro: #4CAF50;
+    --verde-suave: #A5D6A7;
+    --dourado: #F9A825;
+    --dourado-escuro: #F57F17;
+    --terra: #795548;
+    --ceu: #0288D1;
+    --branco: #FAFAFA;
+    --cinza-1: #F5F5F5;
+    --cinza-2: #E0E0E0;
+    --cinza-3: #9E9E9E;
+    --texto: #1C2B1C;
+    --texto-suave: #4A5568;
+    --card-bg: #ffffff;
+    --nav-bg: #0F3D13;
+    --hero-h: 100vh;
+    --sombra: 0 4px 24px rgba(27,94,32,0.12);
+    --sombra-hover: 0 8px 40px rgba(27,94,32,0.22);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --trans: 0.3s ease;
+  }
+  [data-theme="dark"] {
+    --branco: #111B11;
+    --cinza-1: #1A2A1A;
+    --cinza-2: #2A3D2A;
+    --cinza-3: #6B8F6B;
+    --texto: #E8F5E9;
+    --texto-suave: #A5D6A7;
+    --card-bg: #162016;
+    --nav-bg: #0A200A;
+    --sombra: 0 4px 24px rgba(0,0,0,0.4);
+    --sombra-hover: 0 8px 40px rgba(0,0,0,0.6);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--branco);
+    color: var(--texto);
+    line-height: 1.7;
+    transition: background var(--trans), color var(--trans);
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Merriweather', serif; line-height: 1.3; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+  /* ── NAVBAR ── */
+  #navbar {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    background: var(--nav-bg);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    transition: background var(--trans);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Merriweather', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: #fff;
+  }
+  .nav-brand .leaf { font-size: 1.4rem; }
+  .nav-links {
+    display: flex; align-items: center; gap: 0.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem; font-weight: 500;
+    transition: background var(--trans), color var(--trans);
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+  #theme-toggle {
+    background: rgba(255,255,255,0.12);
+    border: none; cursor: pointer;
+    color: #fff; padding: 0.4rem 0.7rem;
+    border-radius: 20px; font-size: 1rem;
+    transition: background var(--trans);
+  }
+  #theme-toggle:hover { background: rgba(255,255,255,0.25); }
+  #menu-toggle {
+    display: none; background: none; border: none; cursor: pointer;
+    color: #fff; font-size: 1.5rem; padding: 0.3rem;
+  }
+  #mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; width: 100%; z-index: 999;
+    background: var(--nav-bg);
+    padding: 1rem 1.5rem 1.5rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    flex-direction: column; gap: 0.3rem;
+  }
+  #mobile-menu a {
+    color: rgba(255,255,255,0.85); padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm); font-weight: 500;
+    display: block; font-size: 0.9rem;
+  }
+  #mobile-menu a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  #mobile-menu.open { display: flex; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A2E0C 0%, #1B5E20 45%, #2E7D32 70%, #0288D1 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 80px 2rem 2rem;
+  }
+  .hero-particles {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+  }
+  .hero-content {
+    text-align: center; color: #fff; max-width: 900px;
+    position: relative; z-index: 2;
+    animation: heroIn 1s ease both;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(249,168,37,0.2);
+    border: 1px solid rgba(249,168,37,0.5);
+    color: var(--dourado);
+    padding: 0.3rem 1rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-weight: 900; line-height: 1.1; margin-bottom: 1rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .hero-title span { color: var(--dourado); }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba(255,255,255,0.85);
+    max-width: 680px; margin: 0 auto 2.5rem;
+    font-weight: 300;
+  }
+  .hero-scene {
+    margin: 2rem auto 0; max-width: 700px;
+    animation: heroIn 1s 0.3s ease both;
+  }
+  .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn-primary {
+    background: var(--dourado);
+    color: #1C1C1C; padding: 0.85rem 2rem;
+    border-radius: 30px; font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer;
+    transition: transform var(--trans), box-shadow var(--trans);
+    box-shadow: 0 4px 20px rgba(249,168,37,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(249,168,37,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+    color: #fff; padding: 0.85rem 2rem;
+    border-radius: 30px; font-weight: 600; font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.25); cursor: pointer;
+    transition: background var(--trans);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+  .hero-stats {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong { display: block; font-size: 2rem; font-weight: 900; color: var(--dourado); font-family: 'Merriweather', serif; }
+  .hero-stat span { font-size: 0.78rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.05em; }
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.5); font-size: 0.8rem; text-align: center;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+  /* ── SECTIONS LAYOUT ── */
+  .section { padding: 5rem 2rem; }
+  .section-alt { background: var(--cinza-1); }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag {
+    display: inline-block; background: var(--verde-suave);
+    color: var(--verde); padding: 0.25rem 0.85rem;
+    border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem;
+  }
+  [data-theme="dark"] .section-tag { background: rgba(76,175,80,0.15); color: var(--verde-claro); }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--verde); margin-bottom: 0.75rem; }
+  [data-theme="dark"] .section-title { color: var(--verde-claro); }
+  .section-desc { color: var(--texto-suave); max-width: 680px; margin: 0 auto; font-size: 1.05rem; }
+
+  /* ── CARDS GRID ── */
+  .cards-grid { display: grid; gap: 1.5rem; }
+  .g-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .g-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .g-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--sombra);
+    transition: transform var(--trans), box-shadow var(--trans);
+    border: 1px solid var(--cinza-2);
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--sombra-hover); }
+  .card-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .card h3 { font-size: 1.1rem; color: var(--verde); margin-bottom: 0.5rem; }
+  [data-theme="dark"] .card h3 { color: var(--verde-claro); }
+  .card p { color: var(--texto-suave); font-size: 0.92rem; line-height: 1.6; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-visual {
+    background: linear-gradient(135deg, #1B5E20, #4CAF50);
+    border-radius: var(--radius);
+    padding: 3rem 2rem; text-align: center; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .about-visual svg { width: 100%; max-width: 320px; }
+  .about-text h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--verde); margin-bottom: 1.25rem; }
+  [data-theme="dark"] .about-text h2 { color: var(--verde-claro); }
+  .about-text p { color: var(--texto-suave); margin-bottom: 1rem; }
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(76,175,80,0.1), rgba(27,94,32,0.05));
+    border-left: 4px solid var(--verde-claro);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    font-style: italic; color: var(--texto-suave);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding: 1rem 0; }
+  .timeline::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 3px; background: linear-gradient(to bottom, var(--verde-claro), var(--dourado));
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: flex; align-items: flex-start; gap: 2rem;
+    margin-bottom: 3rem; position: relative;
+  }
+  .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+  .timeline-item:nth-child(odd) .tl-content { text-align: right; }
+  .tl-year {
+    min-width: 80px; text-align: center;
+    font-family: 'Merriweather', serif; font-weight: 900;
+    font-size: 1.3rem; color: var(--verde);
+    position: absolute; left: 50%; transform: translateX(-50%);
+    background: var(--branco); padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm); border: 2px solid var(--verde-claro);
+    z-index: 2; top: 0;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .tl-year { background: var(--card-bg); color: var(--verde-claro); }
+  .tl-content {
+    width: calc(50% - 80px);
+    background: var(--card-bg);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--sombra);
+    border: 1px solid var(--cinza-2);
+    margin-top: 0.5rem;
+  }
+  .tl-content h3 { color: var(--verde); font-size: 1rem; margin-bottom: 0.4rem; }
+  [data-theme="dark"] .tl-content h3 { color: var(--verde-claro); }
+  .tl-content p { color: var(--texto-suave); font-size: 0.88rem; }
+  .tl-spacer { width: calc(50% - 80px); }
+
+  /* ── STATS ── */
+  .stats-band {
+    background: linear-gradient(135deg, #0A2E0C, #1B5E20);
+    color: #fff; padding: 4rem 2rem;
+  }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+  .stat-num {
+    font-family: 'Merriweather', serif; font-size: 3rem; font-weight: 900;
+    color: var(--dourado); display: block;
+    counter-reset: stat;
+  }
+  .stat-label { color: rgba(255,255,255,0.8); font-size: 0.88rem; margin-top: 0.3rem; }
+
+  /* ── QUIZ ── */
+  #quiz-section { background: var(--cinza-1); }
+  .quiz-box {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: var(--sombra);
+    max-width: 800px; margin: 0 auto;
+    border: 1px solid var(--cinza-2);
+  }
+  .quiz-progress-bar { background: var(--cinza-2); border-radius: 10px; height: 8px; margin-bottom: 2rem; overflow: hidden; }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--verde-claro), var(--dourado)); border-radius: 10px; transition: width 0.5s ease; }
+  .quiz-counter { text-align: right; font-size: 0.82rem; color: var(--texto-suave); margin-bottom: 0.5rem; }
+  .quiz-question { font-family: 'Merriweather', serif; font-size: 1.2rem; color: var(--texto); margin-bottom: 1.75rem; line-height: 1.5; }
+  .quiz-options { display: grid; gap: 0.75rem; }
+  .quiz-option {
+    background: var(--branco);
+    border: 2px solid var(--cinza-2);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.2rem;
+    cursor: pointer; text-align: left;
+    font-size: 0.95rem; color: var(--texto);
+    transition: border-color var(--trans), background var(--trans);
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+  }
+  .quiz-option:hover:not(:disabled) { border-color: var(--verde-claro); background: rgba(76,175,80,0.06); }
+  .quiz-option.correct { border-color: #2E7D32; background: rgba(46,125,50,0.1); color: #1B5E20; }
+  [data-theme="dark"] .quiz-option.correct { color: #A5D6A7; }
+  .quiz-option.wrong { border-color: #C62828; background: rgba(198,40,40,0.1); color: #B71C1C; }
+  [data-theme="dark"] .quiz-option.wrong { color: #EF9A9A; }
+  .quiz-option:disabled { cursor: not-allowed; }
+  .quiz-feedback {
+    margin-top: 1rem; padding: 0.9rem 1.2rem;
+    border-radius: var(--radius-sm); font-size: 0.9rem; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(46,125,50,0.1); color: #2E7D32; border-left: 4px solid #2E7D32; }
+  [data-theme="dark"] .quiz-feedback.correct-fb { color: #A5D6A7; }
+  .quiz-feedback.wrong-fb { background: rgba(198,40,40,0.1); color: #C62828; border-left: 4px solid #C62828; }
+  [data-theme="dark"] .quiz-feedback.wrong-fb { color: #EF9A9A; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; gap: 1rem; }
+  .btn-quiz {
+    background: var(--verde-medio); color: #fff;
+    border: none; padding: 0.75rem 1.75rem;
+    border-radius: 25px; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; transition: background var(--trans), transform var(--trans);
+  }
+  .btn-quiz:hover { background: var(--verde); transform: translateY(-1px); }
+  .btn-quiz:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .quiz-result {
+    text-align: center; padding: 2rem;
+    display: none;
+  }
+  .quiz-result.show { display: block; }
+  .quiz-score-circle {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde-claro), var(--dourado));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem; font-family: 'Merriweather', serif;
+    font-size: 2rem; font-weight: 900; color: #fff;
+    box-shadow: 0 4px 20px rgba(76,175,80,0.4);
+  }
+
+  /* ── ACCORDION / FAQ ── */
+  .accordion { display: flex; flex-direction: column; gap: 0.75rem; max-width: 800px; margin: 0 auto; }
+  .acc-item {
+    background: var(--card-bg);
+    border: 1px solid var(--cinza-2);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .acc-header {
+    width: 100%; background: none; border: none; cursor: pointer;
+    padding: 1.1rem 1.25rem;
+    display: flex; justify-content: space-between; align-items: center;
+    text-align: left; font-family: 'Inter', sans-serif;
+    font-size: 0.98rem; font-weight: 600; color: var(--texto);
+    transition: background var(--trans);
+  }
+  .acc-header:hover { background: rgba(76,175,80,0.06); }
+  .acc-arrow {
+    font-size: 1.2rem; color: var(--verde-claro);
+    transition: transform var(--trans); flex-shrink: 0; margin-left: 1rem;
+  }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 1.25rem;
+  }
+  .acc-item.open .acc-body { max-height: 1000px; padding: 0 1.25rem 1.25rem; }
+  .acc-body p { color: var(--texto-suave); font-size: 0.92rem; line-height: 1.7; }
+
+  /* ── GALERIA ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .gallery-item {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    position: relative; cursor: pointer;
+    box-shadow: var(--sombra);
+  }
+  .gallery-item-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    transition: transform 0.4s ease;
+    flex-direction: column; gap: 0.5rem;
+    padding: 1rem;
+  }
+  .gallery-item:hover .gallery-item-inner { transform: scale(1.05); }
+  .gallery-item span.label { font-size: 0.85rem; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.4); text-align: center; }
+  .gi-1 { background: linear-gradient(135deg, #2E7D32, #66BB6A); }
+  .gi-2 { background: linear-gradient(135deg, #1565C0, #42A5F5); }
+  .gi-3 { background: linear-gradient(135deg, #E65100, #FFA726); }
+  .gi-4 { background: linear-gradient(135deg, #4A148C, #AB47BC); }
+  .gi-5 { background: linear-gradient(135deg, #00695C, #26A69A); }
+  .gi-6 { background: linear-gradient(135deg, #827717, #D4E157); }
+  .gi-7 { background: linear-gradient(135deg, #880E4F, #F48FB1); }
+  .gi-8 { background: linear-gradient(135deg, #01579B, #0288D1); }
+
+  /* ── INFO TOPICS ── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .topic-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--cinza-2);
+    transition: transform var(--trans), box-shadow var(--trans);
+  }
+  .topic-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-hover); }
+  .topic-header {
+    padding: 1.5rem; color: #fff;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .topic-icon { font-size: 1.8rem; }
+  .topic-header h3 { font-size: 1.1rem; margin: 0; }
+  .topic-body { padding: 1.25rem 1.5rem; }
+  .topic-body p { color: var(--texto-suave); font-size: 0.9rem; line-height: 1.65; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag {
+    background: var(--cinza-1); color: var(--texto-suave);
+    padding: 0.2rem 0.6rem; border-radius: 12px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+
+  /* ── EDUCATIONAL SPACE ── */
+  .edu-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .edu-tab {
+    background: var(--cinza-2); border: none; cursor: pointer;
+    padding: 0.6rem 1.25rem; border-radius: 25px;
+    font-weight: 600; font-size: 0.88rem; color: var(--texto-suave);
+    transition: background var(--trans), color var(--trans);
+  }
+  .edu-tab.active { background: var(--verde-medio); color: #fff; }
+  .edu-panel { display: none; }
+  .edu-panel.active { display: block; }
+  .edu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .edu-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem; border: 1px solid var(--cinza-2);
+    box-shadow: var(--sombra);
+  }
+  .edu-card .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem; border-radius: 12px;
+    font-size: 0.72rem; font-weight: 700; margin-bottom: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .edu-card h4 { font-size: 1rem; color: var(--texto); margin-bottom: 0.5rem; }
+  .edu-card p { color: var(--texto-suave); font-size: 0.88rem; }
+
+  /* ── CURIOSIDADES ── */
+  .curiosidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .curio-card {
+    background: var(--card-bg);
+    border-radius: var(--radius); padding: 1.75rem;
+    box-shadow: var(--sombra); border: 1px solid var(--cinza-2);
+    border-top: 4px solid var(--verde-claro);
+    transition: transform var(--trans);
+  }
+  .curio-card:hover { transform: translateY(-3px); }
+  .curio-num { font-family: 'Merriweather', serif; font-size: 2.5rem; font-weight: 900; color: var(--cinza-2); line-height: 1; margin-bottom: 0.5rem; }
+  .curio-card h3 { font-size: 1rem; color: var(--verde); margin-bottom: 0.5rem; }
+  [data-theme="dark"] .curio-card h3 { color: var(--verde-claro); }
+  .curio-card p { color: var(--texto-suave); font-size: 0.88rem; }
+
+  /* ── REFERENCES ── */
+  .ref-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .ref-list li {
+    background: var(--card-bg); border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem; border: 1px solid var(--cinza-2);
+    font-size: 0.88rem; color: var(--texto-suave);
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .ref-icon { flex-shrink: 0; font-size: 1.2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0A2E0C; color: rgba(255,255,255,0.8);
+    padding: 3rem 2rem 1.5rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem; max-width: 1200px; margin: 0 auto;
+    padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand h3 { color: #fff; font-size: 1.3rem; margin-bottom: 0.75rem; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; opacity: 0.75; }
+  .footer-col h4 { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul li { font-size: 0.85rem; opacity: 0.7; cursor: pointer; transition: opacity var(--trans); }
+  .footer-col ul li:hover { opacity: 1; }
+  .footer-bottom { max-width: 1200px; margin: 1.5rem auto 0; font-size: 0.8rem; opacity: 0.6; display: flex; justify-content: space-between; flex-wrap: gap; gap: 0.5rem; flex-wrap: wrap; }
+  .legal-notice { max-width: 1200px; margin: 1rem auto 0; font-size: 0.75rem; opacity: 0.5; line-height: 1.6; }
+
+  /* ── BACK TO TOP ── */
+  #back-to-top {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 900;
+    background: var(--verde-medio); color: #fff;
+    border: none; cursor: pointer; border-radius: 50%;
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; box-shadow: 0 4px 16px rgba(46,125,50,0.4);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity var(--trans), transform var(--trans), background var(--trans);
+    pointer-events: none;
+  }
+  #back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+  #back-to-top:hover { background: var(--verde); }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    #menu-toggle { display: block; }
+    .about-grid { grid-template-columns: 1fr; }
+    .timeline::before { left: 20px; }
+    .timeline-item { flex-direction: column !important; gap: 0.5rem; padding-left: 50px; }
+    .timeline-item:nth-child(odd) .tl-content { text-align: left; }
+    .tl-year { left: 20px; top: 0; transform: none; font-size: 0.85rem; }
+    .tl-content { width: 100%; }
+    .tl-spacer { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 640px) {
+    .section { padding: 3.5rem 1.25rem; }
+    .quiz-nav { flex-direction: column; }
+    .btn-quiz { width: 100%; text-align: center; }
+    .hero-stats { gap: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Navegação principal">
+  <div class="nav-brand">
+    <span class="leaf" aria-hidden="true">🌱</span>
+    <span>Portal Agrinho 2026</span>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#historia">História</a></li>
+    <li><a href="#temas">Temas</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#quiz-section">Quiz</a></li>
+    <li><a href="#educativo">Educativo</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="theme-toggle" aria-label="Alternar modo escuro/claro">🌙</button>
+    <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" role="dialog" aria-label="Menu mobile">
+  <a href="#sobre" onclick="closeMobileMenu()">Sobre o Agrinho</a>
+  <a href="#historia" onclick="closeMobileMenu()">História</a>
+  <a href="#temas" onclick="closeMobileMenu()">Temas</a>
+  <a href="#galeria" onclick="closeMobileMenu()">Galeria</a>
+  <a href="#quiz-section" onclick="closeMobileMenu()">Quiz</a>
+  <a href="#educativo" onclick="closeMobileMenu()">Espaço Educativo</a>
+  <a href="#faq" onclick="closeMobileMenu()">Perguntas Frequentes</a>
+  <a href="#referencias" onclick="closeMobileMenu()">Referências</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" role="banner" aria-label="Página inicial">
+  <div class="hero-particles" id="particles" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Programa Oficial — Paraná</div>
+    <h1 class="hero-title">Agrinho <span>2026</span></h1>
+    <p class="hero-subtitle">
+      Educação, cidadania e sustentabilidade — unindo campo e cidade por um futuro mais justo, consciente e inovador.
+    </p>
+    <div class="hero-cta-group">
+      <button class="btn-primary" onclick="scrollToSection('sobre')">Conhecer o Programa</button>
+      <button class="btn-secondary" onclick="scrollToSection('quiz-section')">Fazer o Quiz</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>+30</strong>
+        <span>Anos de história</span>
+      </div>
+      <div class="hero-stat">
+        <strong>399</strong>
+        <span>Municípios atendidos</span>
+      </div>
+      <div class="hero-stat">
+        <strong>+1M</strong>
+        <span>Estudantes participantes</span>
+      </div>
+      <div class="hero-stat">
+        <strong>2026</strong>
+        <span>Edição atual</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">↓ Explore o portal</div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="section">
+  <div class="container">
+    <div class="about-grid fade-in">
+      <div class="about-visual" aria-hidden="true">
+        <svg viewBox="0 0 300 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração campo e cidade">
+          <!-- Sol -->
+          <circle cx="240" cy="50" r="28" fill="rgba(255,215,0,0.3)" stroke="rgba(255,215,0,0.6)" stroke-width="2"/>
+          <circle cx="240" cy="50" r="18" fill="rgba(255,215,0,0.7)"/>
+          <!-- Montanhas -->
+          <polygon points="0,180 60,90 120,180" fill="rgba(255,255,255,0.15)"/>
+          <polygon points="80,180 150,70 220,180" fill="rgba(255,255,255,0.2)"/>
+          <!-- Árvores -->
+          <rect x="20" y="155" width="8" height="25" fill="rgba(255,255,255,0.4)"/>
+          <polygon points="24,110 6,160 42,160" fill="rgba(255,255,255,0.5)"/>
+          <rect x="45" y="160" width="8" height="20" fill="rgba(255,255,255,0.4)"/>
+          <polygon points="49,122 34,165 64,165" fill="rgba(255,255,255,0.5)"/>
+          <!-- Cidade -->
+          <rect x="190" y="120" width="25" height="60" fill="rgba(255,255,255,0.2)" rx="2"/>
+          <rect x="220" y="135" width="20" height="45" fill="rgba(255,255,255,0.15)" rx="2"/>
+          <rect x="245" y="145" width="30" height="35" fill="rgba(255,255,255,0.18)" rx="2"/>
+          <!-- Janelas -->
+          <rect x="194" y="126" width="6" height="6" fill="rgba(255,215,0,0.5)" rx="1"/>
+          <rect x="204" y="126" width="6" height="6" fill="rgba(255,215,0,0.5)" rx="1"/>
+          <rect x="194" y="138" width="6" height="6" fill="rgba(255,215,0,0.3)" rx="1"/>
+          <!-- Solo -->
+          <rect x="0" y="180" width="300" height="70" fill="rgba(255,255,255,0.08)" rx="4"/>
+          <!-- Lavoura -->
+          <line x1="0" y1="190" x2="150" y2="190" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="0" y1="200" x2="150" y2="200" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <line x1="0" y1="210" x2="150" y2="210" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <!-- Seta de integração -->
+          <path d="M140 155 Q175 140 195 155" stroke="rgba(255,215,0,0.7)" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+          <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="rgba(255,215,0,0.7)"/></marker></defs>
+          <!-- Label -->
+          <text x="150" y="230" fill="rgba(255,255,255,0.9)" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600">Campo ↔ Cidade</text>
+        </svg>
+        <p style="color:rgba(255,255,255,0.85);font-size:0.9rem;margin-top:1rem;">Construindo pontes entre mundos complementares</p>
+      </div>
+      <div class="about-text">
+        <h2>O que é o Agrinho?</h2>
+        <p>
+          O Agrinho é um programa educativo com mais de três décadas de história no estado do Paraná. Desenvolvido pelo Sistema FAEP/SENAR-PR, o programa integra escola, família e comunidade rural e urbana em torno de valores como cidadania, sustentabilidade e respeito ao meio ambiente.
+        </p>
+        <p>
+          Voltado principalmente a estudantes da Educação Básica, o Agrinho promove o aprendizado sobre o mundo rural, a origem dos alimentos, a preservação dos recursos naturais, a tecnologia agrícola e a importância da integração entre o campo e a cidade.
+        </p>
+        <div class="highlight-box">
+          "O Agrinho acredita que uma sociedade consciente começa na sala de aula — e que educação transforma vidas, comunidades e o futuro do planeta."
+        </div>
+        <p>
+          Em 2026, o programa reafirma seu compromisso com a educação de qualidade, abordando temas contemporâneos como inovação tecnológica no agronegócio, segurança alimentar, sustentabilidade e o papel da juventude na construção de um futuro mais justo.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVOS -->
+<section id="objetivos" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">🎯 Missão</span>
+      <h2 class="section-title">Objetivos do Programa</h2>
+      <p class="section-desc">O Agrinho 2026 orienta suas ações em torno de propósitos claros que guiam educadores, estudantes e comunidades.</p>
+    </div>
+    <div class="cards-grid g-3 fade-in">
+      <div class="card">
+        <span class="card-icon">📚</span>
+        <h3>Educação de Qualidade</h3>
+        <p>Fomentar práticas pedagógicas inovadoras que aproximem os conteúdos curriculares da realidade do campo e da cidade, tornando o aprendizado mais significativo e contextualizado.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌍</span>
+        <h3>Consciência Ambiental</h3>
+        <p>Sensibilizar crianças, jovens e famílias sobre a importância da preservação dos recursos naturais, do uso responsável da água, do solo e da biodiversidade brasileira.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🤝</span>
+        <h3>Cidadania Ativa</h3>
+        <p>Estimular a participação cidadã, o respeito às diferenças e a valorização das culturas rural e urbana, construindo pontes de compreensão mútua entre comunidades.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌾</span>
+        <h3>Valorização do Campo</h3>
+        <p>Apresentar a realidade do agronegócio brasileiro de forma positiva e realista, mostrando como a agricultura sustentável alimenta o Brasil e contribui para a economia nacional.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💡</span>
+        <h3>Inovação e Tecnologia</h3>
+        <p>Explorar como a tecnologia transforma o campo — drones, sensores, agricultura de precisão e biotecnologia — e como a inovação pode tornar a produção mais eficiente e sustentável.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🥦</span>
+        <h3>Alimentação Saudável</h3>
+        <p>Promover hábitos alimentares saudáveis, ensinando sobre a origem dos alimentos, a importância de uma dieta equilibrada e o papel do produtor rural na segurança alimentar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA / TIMELINE -->
+<section id="historia" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">📅 Trajetória</span>
+      <h2 class="section-title">História do Agrinho</h2>
+      <p class="section-desc">Uma jornada de mais de três décadas transformando a educação no Paraná e inspirando gerações.</p>
+    </div>
+    <div class="timeline fade-in" role="list">
+      <div class="timeline-item" role="listitem">
+        <div class="tl-year">1995</div>
+        <div class="tl-content">
+          <h3>Fundação do Programa</h3>
+          <p>O Agrinho é lançado pelo Sistema FAEP/SENAR-PR com o objetivo de aproximar estudantes da zona urbana e rural da realidade do campo paranaense, iniciando em municípios-piloto.</p>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+      <div class="timeline-item" role="listitem">
+        <div class="tl-year">2000</div>
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <h3>Expansão Estadual</h3>
+          <p>O programa alcança todos os 399 municípios do Paraná, consolidando-se como uma das maiores iniciativas de educação rural do Brasil, com ampla adesão de escolas públicas e privadas.</p>
+        </div>
+      </div>
+      <div class="timeline-item" role="listitem">
+        <div class="tl-year">2005</div>
+        <div class="tl-content">
+          <h3>Concursos Culturais</h3>
+          <p>São incorporados concursos de redação, desenho e fotografia que engajam milhares de estudantes anualmente, incentivando a criatividade e o pensamento crítico sobre os temas do programa.</p>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+      <div class="timeline-item" role="listitem">
+        <div class="tl-year">2010</div>
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <h3>Sustentabilidade em Foco</h3>
+          <p>O programa passa a incorporar com mais ênfase os temas de sustentabilidade, mudanças climáticas e preservação dos biomas brasileiros, alinhando-se aos debates globais sobre o meio ambiente.</p>
+        </div>
+      </div>
+      <div class="timeline-item" role="listitem">
+        <div class="tl-year">2015</div>
+        <div class="tl-content">
+          <h3>Tecnologia e Inovação</h3>
+          <p>A era digital chega ao Agrinho: recursos multimídia, plataformas educativas e conteúdos digitais são integrados ao programa, modernizando a abordagem pedagógica e ampliando o alcance.</p>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+      <div class="timeline-item" role="listitem">
+        <div class="tl-year">2020</div>
+        <div class="tl-spacer"></div>
+        <div class="tl-content">
+          <h3>Adaptação Pandêmica</h3>
+          <p>Diante dos desafios da pandemia, o Agrinho adapta suas atividades ao formato digital, reforçando a capacidade do programa de continuar educando mesmo em contextos adversos.</p>
+        </div>
+      </div>
+      <div class="timeline-item" role="listitem">
+        <div class="tl-year">2026</div>
+        <div class="tl-content">
+          <h3>Nova Edição — Futuro Sustentável</h3>
+          <p>O Agrinho 2026 reafirma seu compromisso com a educação transformadora, abordando temas como inteligência artificial no campo, segurança alimentar global e protagonismo juvenil na sustentabilidade.</p>
+        </div>
+        <div class="tl-spacer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTATÍSTICAS -->
+<div class="stats-band" role="region" aria-label="Estatísticas do programa">
+  <div class="container">
+    <div class="stats-grid fade-in">
+      <div>
+        <span class="stat-num" data-target="31">31</span>
+        <p class="stat-label">Anos de programa educativo</p>
+      </div>
+      <div>
+        <span class="stat-num" data-target="399">399</span>
+        <p class="stat-label">Municípios paranaenses atendidos</p>
+      </div>
+      <div>
+        <span class="stat-num" data-target="1200000">+1.200.000</span>
+        <p class="stat-label">Estudantes participantes acumulados</p>
+      </div>
+      <div>
+        <span class="stat-num" data-target="45000">+45.000</span>
+        <p class="stat-label">Professores capacitados</p>
+      </div>
+      <div>
+        <span class="stat-num" data-target="3500">+3.500</span>
+        <p class="stat-label">Escolas participantes</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEMAS -->
+<section id="temas" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">🌿 Conteúdo</span>
+      <h2 class="section-title">Grandes Temas do Agrinho 2026</h2>
+      <p class="section-desc">Conheça os eixos temáticos que fundamentam o programa e orientam todas as atividades educativas desta edição.</p>
+    </div>
+    <div class="topics-grid fade-in">
+      <div class="topic-card">
+        <div class="topic-header" style="background: linear-gradient(135deg, #1B5E20, #388E3C);">
+          <span class="topic-icon">🌾</span>
+          <h3>Agricultura Sustentável</h3>
+        </div>
+        <div class="topic-body">
+          <p>O Brasil é uma das maiores potências agrícolas do mundo. A agricultura sustentável combina produção eficiente com respeito ao meio ambiente, utilizando técnicas como plantio direto, rotação de culturas, manejo integrado de pragas e uso racional de defensivos e fertilizantes.</p>
+          <p style="margin-top:0.75rem;">A produção de alimentos saudáveis começa no campo, com o trabalho dedicado de milhões de famílias rurais que garantem a segurança alimentar do país e exportam para o mundo inteiro.</p>
+          <div class="tag-list">
+            <span class="tag">Plantio direto</span>
+            <span class="tag">Irrigação eficiente</span>
+            <span class="tag">Orgânicos</span>
+            <span class="tag">Agroecologia</span>
+          </div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-header" style="background: linear-gradient(135deg, #0277BD, #0288D1);">
+          <span class="topic-icon">💧</span>
+          <h3>Preservação dos Recursos Naturais</h3>
+        </div>
+        <div class="topic-body">
+          <p>A água, o solo, o ar e a biodiversidade são recursos essenciais para a vida. Preservá-los é um dever de toda a sociedade. No Paraná, rios como o Iguaçu e o Tibagi são fundamentais para o abastecimento humano e para a agricultura.</p>
+          <p style="margin-top:0.75rem;">A conservação das matas ciliares, a recuperação de áreas degradadas e o uso responsável da água são práticas que garantem a continuidade dos recursos para as gerações futuras.</p>
+          <div class="tag-list">
+            <span class="tag">Água</span>
+            <span class="tag">Mata ciliar</span>
+            <span class="tag">Solo</span>
+            <span class="tag">Biodiversidade</span>
+          </div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-header" style="background: linear-gradient(135deg, #4A148C, #7B1FA2);">
+          <span class="topic-icon">🤖</span>
+          <h3>Tecnologia e Inovação no Campo</h3>
+        </div>
+        <div class="topic-body">
+          <p>A agricultura de precisão revolucionou o campo brasileiro. Satélites, drones, sensores de solo, aplicativos de gestão e inteligência artificial ajudam os produtores a tomar decisões mais precisas, reduzindo custos e impactos ambientais.</p>
+          <p style="margin-top:0.75rem;">Startups do agronegócio (agtechs) desenvolvem soluções inovadoras que vão desde a análise genética de sementes até sistemas de monitoramento climático em tempo real.</p>
+          <div class="tag-list">
+            <span class="tag">Drones</span>
+            <span class="tag">Agtech</span>
+            <span class="tag">IA</span>
+            <span class="tag">Precisão</span>
+          </div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-header" style="background: linear-gradient(135deg, #E65100, #F57C00);">
+          <span class="topic-icon">🏙️</span>
+          <h3>Campo e Cidade: Uma Relação Vital</h3>
+        </div>
+        <div class="topic-body">
+          <p>Embora muitas pessoas vivam nas cidades, todos dependem do campo para se alimentar. O campo produz os alimentos, a energia (biocombustíveis), as fibras e muitas matérias-primas que a cidade consome diariamente.</p>
+          <p style="margin-top:0.75rem;">Em contrapartida, a cidade oferece ao campo tecnologia, serviços, saúde, educação e infraestrutura. Essa troca é o motor do desenvolvimento nacional e precisa ser compreendida e valorizada por todos.</p>
+          <div class="tag-list">
+            <span class="tag">Integração</span>
+            <span class="tag">Abastecimento</span>
+            <span class="tag">Comércio</span>
+            <span class="tag">Desenvolvimento</span>
+          </div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-header" style="background: linear-gradient(135deg, #00695C, #00897B);">
+          <span class="topic-icon">🥗</span>
+          <h3>Alimentação Saudável</h3>
+        </div>
+        <div class="topic-body">
+          <p>Uma alimentação saudável é base para a saúde física e mental. O Guia Alimentar para a População Brasileira recomenda priorizar alimentos in natura ou minimamente processados, como frutas, verduras, legumes, grãos e proteínas naturais.</p>
+          <p style="margin-top:0.75rem;">Conhecer a origem dos alimentos — quem os produziu, como foram cultivados e processados — é fundamental para fazer escolhas conscientes que beneficiam a saúde e apoiam o produtor local.</p>
+          <div class="tag-list">
+            <span class="tag">In natura</span>
+            <span class="tag">Variedade</span>
+            <span class="tag">Origem dos alimentos</span>
+          </div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-header" style="background: linear-gradient(135deg, #880E4F, #C2185B);">
+          <span class="topic-icon">🌱</span>
+          <h3>Desenvolvimento Sustentável</h3>
+        </div>
+        <div class="topic-body">
+          <p>Desenvolvimento sustentável é aquele que atende às necessidades do presente sem comprometer a capacidade das gerações futuras de atender às suas próprias necessidades. Esse conceito, definido em 1987, orienta políticas globais como os ODS da ONU.</p>
+          <p style="margin-top:0.75rem;">No contexto agrícola, sustentabilidade significa produzir mais com menos impacto ambiental, reduzir desperdícios, valorizar as pessoas do campo e garantir renda digna ao produtor rural.</p>
+          <div class="tag-list">
+            <span class="tag">ODS</span>
+            <span class="tag">Brundtland</span>
+            <span class="tag">Economia circular</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">🖼️ Galeria</span>
+      <h2 class="section-title">Galeria Ilustrativa</h2>
+      <p class="section-desc">Imagens que representam os principais temas e valores do Agrinho 2026.</p>
+    </div>
+    <div class="gallery-grid fade-in" role="list">
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Lavoura paranaense">
+        <div class="gallery-item-inner gi-1">
+          <span>🌽</span>
+          <span class="label">Lavoura Paranaense</span>
+        </div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Recursos hídricos">
+        <div class="gallery-item-inner gi-2">
+          <span>💧</span>
+          <span class="label">Recursos Hídricos</span>
+        </div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Colheita e alimentos">
+        <div class="gallery-item-inner gi-3">
+          <span>🍅</span>
+          <span class="label">Colheita e Alimentos</span>
+        </div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Tecnologia agrícola">
+        <div class="gallery-item-inner gi-4">
+          <span>🛸</span>
+          <span class="label">Drone Agrícola</span>
+        </div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Biodiversidade">
+        <div class="gallery-item-inner gi-5">
+          <span>🦋</span>
+          <span class="label">Biodiversidade</span>
+        </div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Energia solar no campo">
+        <div class="gallery-item-inner gi-6">
+          <span>☀️</span>
+          <span class="label">Energia Renovável</span>
+        </div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Mulheres no agronegócio">
+        <div class="gallery-item-inner gi-7">
+          <span>👩‍🌾</span>
+          <span class="label">Mulheres no Campo</span>
+        </div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Cidade e campo integrados">
+        <div class="gallery-item-inner gi-8">
+          <span>🏙️</span>
+          <span class="label">Campo e Cidade</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-section" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">🧠 Interativo</span>
+      <h2 class="section-title">Quiz Educativo</h2>
+      <p class="section-desc">Teste seus conhecimentos sobre o Agrinho, agricultura, sustentabilidade e meio ambiente!</p>
+    </div>
+    <div class="quiz-box fade-in" role="region" aria-label="Quiz educativo">
+      <div id="quiz-main">
+        <div class="quiz-counter" aria-live="polite" id="quiz-counter">Pergunta 1 de 10</div>
+        <div class="quiz-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+          <div class="quiz-progress-fill" id="quiz-fill" style="width:10%"></div>
+        </div>
+        <p class="quiz-question" id="quiz-question"></p>
+        <div class="quiz-options" id="quiz-options" role="group" aria-label="Opções de resposta"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div class="quiz-nav">
+          <span id="quiz-score-display" style="font-size:0.88rem;color:var(--texto-suave);">Pontuação: 0</span>
+          <button class="btn-quiz" id="quiz-next" onclick="nextQuestion()" disabled>Próxima →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quiz-result" role="region" aria-label="Resultado do quiz">
+        <div class="quiz-score-circle" id="quiz-final-score">0/10</div>
+        <h3 style="margin-bottom:0.5rem;" id="quiz-result-title">Parabéns!</h3>
+        <p id="quiz-result-msg" style="color:var(--texto-suave);margin-bottom:1.5rem;"></p>
+        <button class="btn-quiz" onclick="restartQuiz()">🔄 Refazer Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURIOSIDADES -->
+<section id="curiosidades" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">💡 Sabia que...</span>
+      <h2 class="section-title">Curiosidades do Campo</h2>
+      <p class="section-desc">Fatos surpreendentes sobre agricultura, natureza, alimentação e o Brasil que você precisa conhecer.</p>
+    </div>
+    <div class="curiosidades-grid fade-in">
+      <div class="curio-card">
+        <div class="curio-num">01</div>
+        <h3>O Brasil é gigante na agricultura</h3>
+        <p>O Brasil é o maior exportador mundial de café, açúcar, soja, carne bovina e suco de laranja. A agropecuária representa cerca de 25% do PIB nacional, gerando mais de 30 milhões de empregos diretos e indiretos.</p>
+      </div>
+      <div class="curio-card">
+        <div class="curio-num">02</div>
+        <h3>Paraná: potência agrícola</h3>
+        <p>O Paraná é o segundo maior produtor agrícola do Brasil. O estado se destaca na produção de soja, milho, trigo, frango e suínos. A agropecuária paranaense exporta para mais de 120 países anualmente.</p>
+      </div>
+      <div class="curio-card">
+        <div class="curio-num">03</div>
+        <h3>Água e alimentos</h3>
+        <p>Para produzir 1 kg de carne bovina são necessários, em média, 15.000 litros de água. Já para 1 kg de trigo são usados cerca de 1.300 litros. Essa "água virtual" nos ajuda a entender o real custo ambiental dos alimentos.</p>
+      </div>
+      <div class="curio-card">
+        <div class="curio-num">04</div>
+        <h3>Agricultura de precisão</h3>
+        <p>Com o uso de sensores e satélites, agricultores conseguem aplicar fertilizantes e defensivos apenas onde e quando necessário, reduzindo o uso de insumos em até 40% e os impactos ao meio ambiente.</p>
+      </div>
+      <div class="curio-card">
+        <div class="curio-num">05</div>
+        <h3>Sementes: riqueza genética</h3>
+        <p>O Brasil abriga o maior banco de sementes da América Latina, na Embrapa. São mais de 65.000 acessos de diferentes espécies vegetais preservados, garantindo a diversidade genética para futuras gerações e para a ciência.</p>
+      </div>
+      <div class="curio-card">
+        <div class="curio-num">06</div>
+        <h3>Florestas que alimentam</h3>
+        <p>A Mata Atlântica, um dos biomas mais ricos do planeta, já foi reduzida a apenas 12% de sua cobertura original. Mesmo assim, ela abriga mais de 850 espécies de pássaros, 370 de répteis e é essencial para o equilíbrio climático regional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPAÇO EDUCATIVO -->
+<section id="educativo" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">🏫 Espaço Educativo</span>
+      <h2 class="section-title">Para Estudantes, Professores e Famílias</h2>
+      <p class="section-desc">Recursos e orientações pensados para cada público que participa do Agrinho 2026.</p>
+    </div>
+    <div class="fade-in">
+      <div class="edu-tabs" role="tablist">
+        <button class="edu-tab active" onclick="switchTab('estudantes', this)" role="tab" aria-selected="true">👦 Estudantes</button>
+        <button class="edu-tab" onclick="switchTab('professores', this)" role="tab" aria-selected="false">👩‍🏫 Professores</button>
+        <button class="edu-tab" onclick="switchTab('familias', this)" role="tab" aria-selected="false">👨‍👩‍👧 Famílias</button>
+      </div>
+      <div id="panel-estudantes" class="edu-panel active" role="tabpanel">
+        <div class="edu-cards">
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(76,175,80,0.15);color:#2E7D32;">🌱 Atividade</span>
+            <h4>Diário de Campo Virtual</h4>
+            <p>Observe a natureza ao seu redor por uma semana e anote tuas descobertas: plantas, animais, clima, solos. Aprenda a observar o ambiente como um verdadeiro cientista da natureza.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(249,168,37,0.15);color:#E65100;">🔬 Experimento</span>
+            <h4>Germinação em Casa</h4>
+            <p>Plante sementes de feijão num copo com algodão úmido e acompanhe o processo de germinação por 7 dias. Registre com fotos e aprenda sobre o ciclo de vida das plantas.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(2,136,209,0.15);color:#01579B;">💭 Reflexão</span>
+            <h4>De onde vem o meu lanche?</h4>
+            <p>Pesquise a origem de cada alimento do seu lanche. Quem plantou? Onde foi cultivado? Como chegou até você? Esse exercício conecta você à cadeia produtiva alimentar.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(74,20,140,0.15);color:#4A148C;">🎨 Criatividade</span>
+            <h4>Arte com Materiais Naturais</h4>
+            <p>Use folhas, sementes, galhos e flores para criar obras de arte. Expresse os temas do Agrinho — sustentabilidade, campo, natureza — de forma criativa e sensível.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(230,81,0,0.15);color:#E65100;">📊 Pesquisa</span>
+            <h4>Mapa da Agricultura do Paraná</h4>
+            <p>Crie um mapa ilustrado do Paraná indicando quais culturas são produzidas em diferentes regiões do estado. Use cores, ícones e informações para tornar o mapa educativo.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(0,105,92,0.15);color:#004D40;">🌎 Debate</span>
+            <h4>Sustentabilidade no Cotidiano</h4>
+            <p>Liste 5 atitudes do dia a dia que ajudam a preservar o meio ambiente e 5 que prejudicam. Discuta com colegas como pequenas escolhas impactam o planeta coletivamente.</p>
+          </div>
+        </div>
+      </div>
+      <div id="panel-professores" class="edu-panel" role="tabpanel">
+        <div class="edu-cards">
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(76,175,80,0.15);color:#2E7D32;">📋 Planejamento</span>
+            <h4>Sequência Didática Agrinho</h4>
+            <p>Organize uma sequência de 5 aulas integrando os temas do Agrinho aos conteúdos curriculares de Ciências, Geografia e Língua Portuguesa, com atividades para cada etapa de ensino.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(249,168,37,0.15);color:#E65100;">🤝 Integração</span>
+            <h4>Projeto Interdisciplinar</h4>
+            <p>Desenvolva com colegas professores um projeto interdisciplinar que integre Matemática (estatísticas agrícolas), Ciências (ecossistemas), História (origem da agricultura) e Arte (expressão criativa).</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(2,136,209,0.15);color:#01579B;">🏞️ Visitação</span>
+            <h4>Aula de Campo</h4>
+            <p>Organize uma visita a uma propriedade rural, cooperativa agrícola ou horta comunitária próxima. O contato direto com o ambiente de produção é uma experiência transformadora para os estudantes.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(74,20,140,0.15);color:#4A148C;">📝 Avaliação</span>
+            <h4>Portfólio do Estudante</h4>
+            <p>Adote o portfólio como instrumento avaliativo durante as atividades do Agrinho. O registro contínuo das produções dos estudantes documenta o processo de aprendizagem de forma abrangente.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(230,81,0,0.15);color:#E65100;">🎭 Expressão</span>
+            <h4>Teatro e Contação de Histórias</h4>
+            <p>Estimule os estudantes a criar pequenas peças teatrais ou contos sobre os temas do Agrinho. A expressão artística aprofunda a compreensão dos conteúdos de forma lúdica e prazerosa.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(0,105,92,0.15);color:#004D40;">🖥️ Tecnologia</span>
+            <h4>Documentário Escolar</h4>
+            <p>Oriente os estudantes a produzirem pequenos documentários sobre temas agrícolas ou ambientais locais, utilizando smartphones. A produção audiovisual desenvolve múltiplas competências.</p>
+          </div>
+        </div>
+      </div>
+      <div id="panel-familias" class="edu-panel" role="tabpanel">
+        <div class="edu-cards">
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(76,175,80,0.15);color:#2E7D32;">🌻 Casa</span>
+            <h4>Horta em Casa</h4>
+            <p>Monte uma pequena horta com a família, mesmo em vasos ou em espaço reduzido. Cultivar alimentos como temperos, alface e tomate ensina responsabilidade, paciência e a valorizar os alimentos.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(249,168,37,0.15);color:#E65100;">🛒 Consumo</span>
+            <h4>Feira do Produtor Local</h4>
+            <p>Visite feiras de agricultores familiares da sua cidade. Comprar diretamente do produtor apoia a economia local, garante alimentos frescos e aproxima a família do campo de forma prática e agradável.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(2,136,209,0.15);color:#01579B;">♻️ Hábitos</span>
+            <h4>Reduzir, Reutilizar, Reciclar</h4>
+            <p>Adote com a família os princípios dos 3Rs: reduza o consumo desnecessário, reutilize embalagens e objetos, recicle o que não pode ser reaproveitado. Pequenas mudanças geram grandes impactos coletivos.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(74,20,140,0.15);color:#4A148C;">📖 Leitura</span>
+            <h4>Rodas de Leitura Temáticas</h4>
+            <p>Leia com as crianças livros e histórias sobre o campo, a natureza, os animais e a vida rural. A literatura amplia horizontes, desenvolve empatia e abre conversas importantes sobre o mundo.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(230,81,0,0.15);color:#E65100;">🍳 Cozinha</span>
+            <h4>Cozinhar Junto</h4>
+            <p>Preparar refeições em família é uma oportunidade de aprender sobre nutrição, origens dos alimentos e cultura alimentar. Incentive as crianças a participar da preparação de receitas saudáveis.</p>
+          </div>
+          <div class="edu-card">
+            <span class="badge" style="background:rgba(0,105,92,0.15);color:#004D40;">🌙 Natureza</span>
+            <h4>Observação do Céu e da Natureza</h4>
+            <p>Reserve momentos em família para observar estrelas, lua, pássaros, plantas e insetos. Essa conexão com a natureza desenvolve curiosidade científica e amor pelo meio ambiente desde cedo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">❓ Dúvidas</span>
+      <h2 class="section-title">Perguntas Frequentes</h2>
+      <p class="section-desc">Encontre respostas para as principais dúvidas sobre o Agrinho 2026.</p>
+    </div>
+    <div class="accordion fade-in" role="list">
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          Quem pode participar do Agrinho 2026?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>O Agrinho é destinado principalmente a estudantes da Educação Básica (Ensino Fundamental e Médio) de escolas públicas e privadas do estado do Paraná. Professores, coordenadores pedagógicos, famílias e comunidades também são bem-vindos ao programa e têm papel fundamental em seu desenvolvimento. O programa encoraja a participação ampla de toda a comunidade escolar.</p>
+        </div>
+      </div>
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          Quais são as atividades previstas no Agrinho 2026?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>O Agrinho 2026 oferece uma ampla gama de atividades, incluindo concursos culturais de redação, desenho e fotografia, projetos pedagógicos integrados ao currículo escolar, capacitações para professores, materiais didáticos temáticos, visitas de estudo a propriedades rurais e cooperativas, além de atividades digitais e interativas. Cada escola pode adaptar as atividades à sua realidade e contexto local.</p>
+        </div>
+      </div>
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          Qual é o tema central do Agrinho 2026?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>O Agrinho 2026 tem como tema central a integração sustentável entre campo e cidade, explorando como a educação, a tecnologia, a inovação e a cidadania podem construir pontes entre esses dois mundos. O programa aborda questões contemporâneas como segurança alimentar, preservação ambiental, uso responsável dos recursos naturais, agricultura de precisão e o protagonismo da juventude na construção de um futuro mais sustentável.</p>
+        </div>
+      </div>
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          Como o Agrinho contribui para a educação dos estudantes?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>O programa oferece uma abordagem contextualizada e interdisciplinar, conectando conteúdos curriculares à realidade do campo e da cidade. Os estudantes desenvolvem competências como pensamento crítico, criatividade, consciência ambiental e cidadã, além de habilidades socioemocionais como empatia, trabalho em equipe e responsabilidade. O Agrinho também estimula a pesquisa, a expressão artística e a valorização da cultura e dos saberes populares.</p>
+        </div>
+      </div>
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          O que é o SENAR e qual seu papel no Agrinho?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>O SENAR (Serviço Nacional de Aprendizagem Rural) é uma instituição criada para promover a formação profissional rural e a promoção social do homem do campo. No Paraná, o SENAR-PR, junto com a FAEP (Federação da Agricultura do Estado do Paraná), é responsável pela execução e coordenação do Programa Agrinho, desde a elaboração dos materiais didáticos até a realização dos concursos e a capacitação dos professores participantes.</p>
+        </div>
+      </div>
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          Como a sustentabilidade é trabalhada no Agrinho?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>A sustentabilidade é um eixo transversal presente em todas as atividades do Agrinho. O programa aborda os três pilares do desenvolvimento sustentável — ambiental, social e econômico — mostrando como é possível produzir alimentos de forma responsável, preservar os recursos naturais e garantir qualidade de vida para as comunidades rurais e urbanas. São trabalhados temas como gestão da água, compostagem, energia renovável, agroecologia, conservação de solos e biodiversidade.</p>
+        </div>
+      </div>
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          Como as famílias podem participar do Agrinho?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>As famílias têm um papel essencial no Agrinho, pois a educação é mais eficaz quando escola e família caminham juntas. Os responsáveis podem apoiar as atividades escolares, incentivar conversas sobre os temas abordados, visitar feiras de produtores, criar hortas domésticas, adotar hábitos sustentáveis no cotidiano e participar de eventos promovidos pelas escolas parceiras do programa. A participação familiar enriquece a experiência e amplia o impacto educativo.</p>
+        </div>
+      </div>
+      <div class="acc-item" role="listitem">
+        <button class="acc-header" onclick="toggleAcc(this)" aria-expanded="false">
+          Qual é a importância da agricultura para o Brasil?
+          <span class="acc-arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="acc-body">
+          <p>A agricultura é um dos pilares da economia brasileira, representando aproximadamente 25% do PIB nacional quando somada à agroindústria e ao agronegócio. O Brasil é líder mundial na exportação de diversas commodities agrícolas. Além da dimensão econômica, a agricultura é responsável pela segurança alimentar de toda a população, pela geração de empregos em zonas rurais e pela preservação de biomas e paisagens naturais. Compreender e valorizar esse setor é fundamental para a formação de cidadãos conscientes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCIAS -->
+<section id="referencias" class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">📖 Fontes</span>
+      <h2 class="section-title">Referências e Fontes</h2>
+      <p class="section-desc">Todo o conteúdo deste portal foi organizado com base em informações públicas e fontes reconhecidas.</p>
+    </div>
+    <ul class="ref-list fade-in" role="list">
+      <li>
+        <span class="ref-icon">🌾</span>
+        <div><strong>FAEP/SENAR-PR</strong><br>Federação da Agricultura do Estado do Paraná — Sistema SENAR. Programa Agrinho: materiais e publicações institucionais.</div>
+      </li>
+      <li>
+        <span class="ref-icon">🇧🇷</span>
+        <div><strong>Ministério da Agricultura, Pecuária e Abastecimento (MAPA)</strong><br>Dados e estatísticas sobre agricultura brasileira. Publicações e relatórios setoriais.</div>
+      </li>
+      <li>
+        <span class="ref-icon">🔬</span>
+        <div><strong>Embrapa — Empresa Brasileira de Pesquisa Agropecuária</strong><br>Informações técnicas e científicas sobre agricultura tropical, sementes, manejo e sustentabilidade.</div>
+      </li>
+      <li>
+        <span class="ref-icon">🌍</span>
+        <div><strong>ONU — Objetivos de Desenvolvimento Sustentável (ODS)</strong><br>Metas globais para erradicação da pobreza, segurança alimentar, sustentabilidade e desenvolvimento.</div>
+      </li>
+      <li>
+        <span class="ref-icon">📊</span>
+        <div><strong>IBGE — Instituto Brasileiro de Geografia e Estatística</strong><br>Censos agropecuários, dados populacionais e estatísticas socioeconômicas nacionais e estaduais.</div>
+      </li>
+      <li>
+        <span class="ref-icon">🥗</span>
+        <div><strong>Guia Alimentar para a População Brasileira</strong><br>Ministério da Saúde, 2ª edição. Recomendações sobre hábitos alimentares saudáveis e in natura.</div>
+      </li>
+      <li>
+        <span class="ref-icon">🌱</span>
+        <div><strong>MMA — Ministério do Meio Ambiente</strong><br>Informações sobre biomas brasileiros, preservação ambiental, recursos hídricos e biodiversidade.</div>
+      </li>
+      <li>
+        <span class="ref-icon">🏫</span>
+        <div><strong>MEC — Ministério da Educação</strong><br>Base Nacional Comum Curricular (BNCC) e diretrizes educacionais para a Educação Básica brasileira.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🌱 Portal Agrinho 2026</h3>
+      <p>Um portal educativo e informativo dedicado à divulgação do Programa Agrinho 2026, promovendo educação, cidadania, sustentabilidade e a integração entre campo e cidade no Paraná e no Brasil.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li onclick="scrollToSection('sobre')">Sobre o Agrinho</li>
+        <li onclick="scrollToSection('historia')">História</li>
+        <li onclick="scrollToSection('temas')">Temas</li>
+        <li onclick="scrollToSection('galeria')">Galeria</li>
+        <li onclick="scrollToSection('quiz-section')">Quiz Educativo</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Conteúdo</h4>
+      <ul>
+        <li onclick="scrollToSection('educativo')">Espaço Educativo</li>
+        <li onclick="scrollToSection('curiosidades')">Curiosidades</li>
+        <li onclick="scrollToSection('faq')">Perguntas Frequentes</li>
+        <li onclick="scrollToSection('referencias')">Referências</li>
+        <li onclick="scrollToSection('objetivos')">Objetivos</li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal-notice" style="max-width:1200px;margin:1.5rem auto 0;">
+    Este site possui finalidade exclusivamente educativa e informativa. As informações apresentadas foram organizadas a partir de fontes públicas e confiáveis, respeitando os direitos autorais e as respectivas referências. As marcas e nomes eventualmente mencionados pertencem aos seus respectivos proprietários.
+  </p>
+  <div class="footer-bottom">
+    <span>© 2026 Portal Agrinho 2026 — Finalidade exclusivamente educativa.</span>
+    <span>Desenvolvido por Kauan.</span>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">↑</button>
+
+<script>
+// ── THEME ──
+const themeBtn = document.getElementById('theme-toggle');
+const html = document.documentElement;
+let dark = false;
+themeBtn.addEventListener('click', () => {
+  dark = !dark;
+  html.setAttribute('data-theme', dark ? 'dark' : '');
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  themeBtn.setAttribute('aria-label', dark ? 'Ativar modo claro' : 'Ativar modo escuro');
+});
+
+// ── MOBILE MENU ──
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+menuToggle.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open);
+  menuToggle.textContent = open ? '✕' : '☰';
+});
+function closeMobileMenu() {
+  mobileMenu.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+}
+
+// ── SCROLL HELPERS ──
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+  closeMobileMenu();
+}
+
+// ── BACK TO TOP ──
+const btt = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('visible', window.scrollY > 500);
+}, { passive: true });
+
+// ── FADE IN OBSERVER ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── PARTICLES ──
+(function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 60 + 20;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+    container.appendChild(p);
+  }
+})();
+
+// ── ACCORDION ──
+function toggleAcc(btn) {
+  const item = btn.closest('.acc-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.acc-header').setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+// ── TABS ──
+function switchTab(name, btn) {
+  document.querySelectorAll('.edu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.edu-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+}
+
+// ── QUIZ ──
+const quizData = [
+  { q: "Qual instituição coordena o Programa Agrinho no Paraná?", opts: ["Prefeitura de Curitiba", "FAEP/SENAR-PR", "Governo Federal", "Embrapa"], ans: 1, exp: "O Agrinho é coordenado pelo Sistema FAEP/SENAR-PR — Federação da Agricultura do Paraná e o Serviço Nacional de Aprendizagem Rural." },
+  { q: "O que significa 'agricultura de precisão'?", opts: ["Plantar apenas culturas orgânicas", "Usar tecnologia para otimizar o uso de insumos e recursos", "Cultivar apenas em pequenas áreas", "Não usar máquinas na lavoura"], ans: 1, exp: "Agricultura de precisão usa tecnologias como GPS, sensores e drones para aplicar insumos somente onde e quando necessário, otimizando recursos." },
+  { q: "Qual é o principal objetivo ambiental da mata ciliar?", opts: ["Produzir madeira para exportação", "Proteger os cursos d'água e evitar erosão", "Servir como pastagem para animais", "Bloquear ventos nas lavouras"], ans: 1, exp: "A mata ciliar protege margens de rios e riachos, evita erosão do solo, filtra poluentes e mantém a qualidade e quantidade da água." },
+  { q: "O que são os ODS (Objetivos de Desenvolvimento Sustentável)?", opts: ["Leis brasileiras de proteção ambiental", "17 metas globais da ONU para um futuro sustentável", "Regulamentos do agronegócio paranaense", "Normas de qualidade de alimentos"], ans: 1, exp: "Os ODS são 17 objetivos estabelecidos pela ONU em 2015, com metas para acabar com a pobreza, proteger o planeta e garantir prosperidade para todos até 2030." },
+  { q: "Qual é a relação entre campo e cidade descrita no Agrinho?", opts: ["O campo depende apenas da cidade para sobreviver", "São mundos separados e independentes", "Há interdependência: o campo alimenta e a cidade oferece serviços e tecnologia", "A cidade não precisa do campo na era digital"], ans: 2, exp: "Campo e cidade são complementares: o campo produz alimentos, energia e matérias-primas; a cidade oferece tecnologia, serviços de saúde, educação e infraestrutura." },
+  { q: "O que é agroecologia?", opts: ["Um tipo de fertilizante químico", "Produção agrícola que aplica princípios ecológicos e respeita o meio ambiente", "Estudo apenas de insetos agrícolas", "Técnica de irrigação por gotejamento"], ans: 1, exp: "Agroecologia integra princípios ecológicos à produção agrícola, promovendo sistemas produtivos sustentáveis que respeitam os ecossistemas e valorizam os saberes tradicionais." },
+  { q: "Quantos municípios do Paraná participam do Agrinho?", opts: ["100", "200", "399", "500"], ans: 2, exp: "O Programa Agrinho atende todos os 399 municípios do estado do Paraná, tornando-o um dos maiores programas educativos do campo no Brasil." },
+  { q: "O que é o 'plantio direto'?", opts: ["Plantar sementes com as mãos sem equipamentos", "Técnica de cultivo sem revolvimento do solo, conservando cobertura vegetal", "Plantar diversas culturas ao mesmo tempo", "Irrigação direta nas raízes das plantas"], ans: 1, exp: "O plantio direto é uma técnica conservacionista que mantém o solo coberto por palha e restos vegetais, evitando erosão, melhorando a estrutura do solo e reduzindo emissões de carbono." },
+  { q: "Qual alimento o Brasil é o maior exportador mundial?", opts: ["Trigo", "Arroz", "Soja", "Milho"], ans: 2, exp: "O Brasil é o maior exportador mundial de soja, além de liderar também as exportações de café, açúcar, carne bovina, frango e suco de laranja." },
+  { q: "O que significa desenvolvimento sustentável?", opts: ["Crescimento econômico a qualquer custo", "Preservar o meio ambiente sem desenvolvimento", "Atender as necessidades do presente sem comprometer as gerações futuras", "Usar apenas tecnologias antigas e comprovadas"], ans: 2, exp: "Desenvolvimento sustentável é o conceito definido pela Comissão Brundtland (1987): atender as necessidades do presente sem comprometer a capacidade das gerações futuras." }
+];
+
+let qIdx = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = quizData[qIdx];
+  document.getElementById('quiz-counter').textContent = `Pergunta ${qIdx+1} de ${quizData.length}`;
+  document.getElementById('quiz-fill').style.width = `${((qIdx+1)/quizData.length)*100}%`;
+  document.querySelector('.quiz-progress-bar').setAttribute('aria-valuenow', qIdx+1);
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-score-display').textContent = `Pontuação: ${score}`;
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = `${['A','B','C','D'][i]}) ${o}`;
+    btn.onclick = () => selectAnswer(i);
+    btn.setAttribute('aria-label', `Opção ${['A','B','C','D'][i]}: ${o}`);
+    opts.appendChild(btn);
+  });
+  const fb = document.getElementById('quiz-feedback');
+  fb.className = 'quiz-feedback';
+  fb.textContent = '';
+  document.getElementById('quiz-next').disabled = true;
+  answered = false;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[qIdx];
+  const btns = document.querySelectorAll('.quiz-option');
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById('quiz-feedback');
+  if (idx === q.ans) {
+    score++;
+    btns[idx].classList.add('correct');
+    fb.className = 'quiz-feedback correct-fb show';
+    fb.innerHTML = `✅ <strong>Correto!</strong> ${q.exp}`;
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[q.ans].classList.add('correct');
+    fb.className = 'quiz-feedback wrong-fb show';
+    fb.innerHTML = `❌ <strong>Incorreto.</strong> ${q.exp}`;
+  }
+  document.getElementById('quiz-score-display').textContent = `Pontuação: ${score}`;
+  document.getElementById('quiz-next').disabled = false;
+  const nextBtn = document.getElementById('quiz-next');
+  if (qIdx === quizData.length - 1) nextBtn.textContent = 'Ver Resultado →';
+}
+
+function nextQuestion() {
+  qIdx++;
+  if (qIdx >= quizData.length) { showResult(); return; }
+  renderQuestion();
+  document.getElementById('quiz-next').textContent = 'Próxima →';
+}
+
+function showResult() {
+  document.getElementById('quiz-main').style.display = 'none';
+  const result = document.getElementById('quiz-result');
+  result.classList.add('show');
+  document.getElementById('quiz-final-score').textContent = `${score}/${quizData.length}`;
+  const pct = (score/quizData.length)*100;
+  let title, msg;
+  if (pct >= 90) { title = '🌟 Excelente!'; msg = `Você acertou ${score} de ${quizData.length} perguntas. Parabéns! Você é um verdadeiro especialista em Agrinho e sustentabilidade!`; }
+  else if (pct >= 70) { title = '👏 Muito bem!'; msg = `Você acertou ${score} de ${quizData.length} perguntas. Ótimo desempenho! Continue estudando os temas do Agrinho 2026.`; }
+  else if (pct >= 50) { title = '📚 Bom esforço!'; msg = `Você acertou ${score} de ${quizData.length} perguntas. Há espaço para melhorar. Explore mais os conteúdos deste portal!`; }
+  else { title = '🌱 Continue aprendendo!'; msg = `Você acertou ${score} de ${quizData.length} perguntas. Não desanime! Leia os temas do portal e refaça o quiz para aprender mais.`; }
+  document.getElementById('quiz-result-title').textContent = title;
+  document.getElementById('quiz-result-msg').textContent = msg;
+}
+
+function restartQuiz() {
+  qIdx = 0; score = 0; answered = false;
+  document.getElementById('quiz-main').style.display = 'block';
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-next').textContent = 'Próxima →';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
